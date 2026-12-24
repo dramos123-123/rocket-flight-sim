@@ -46,3 +46,29 @@ Notes on what I learned, what confused me, and how I fixed it while building thi
 
 **Questions for next time:**
 - How does `ode45` take a function as an input?
+
+## Dec 23, 2026: Week 2, chunk 3 (the loop)
+
+**What I built:** the main loop in `sim_v1.m`. Each pass looks up the thrust, finds the acceleration, then uses Euler's method to get the next velocity, height and time. It stops at apogee. I changed `T` and `a` to `T(k)` and `a(k)` so they get saved every step too.
+
+**What I learned:**
+- `while true ... end` repeats forever because `true` never changes. The only way out is `break`, which jumps straight to the line after the loop's `end`
+- `while` is for when you don't know how many steps it takes; `for` is for a set number of steps
+- `interp1(tc, Fc, t(k), 'linear', 0)` draws a straight line between the two nearest thrust points and reads off the value at t(k). The `0` is the answer for times outside the data (after 1.34 s), which is correct because the motor is burned out
+- `a(k) = (T(k) - m*g)/m` has to be inside the loop because thrust changes every step
+- `=` stores a value, `==` asks "is it equal?", and `&&` means both conditions must be true
+- The pad check: at t = 0 the thrust is 0, so a(1) = -9.81 m/s^2 and the rocket would sink into the ground. `h(k) == 0` makes sure this only happens on the pad. If it only checked `a < 0`, it would zero out gravity for the whole coast, the rocket would never slow down, and the loop would never end
+- The break needs both `t(k) > tc(end)` and `v(k) < 0`. Without the time check, a rocket sitting on the pad (v = 0 or slightly negative) could trigger it at the very start
+- Velocity flips from +0.011 m/s at 17.24 s to -0.088 m/s at 17.25 s, and that flip is apogee
+- Writing `x(k) = ...` saves the value in slot k. Writing `x = ...` overwrites it. MATLAB grows the list on its own
+- T and a use `(k)` because they describe the step I'm on now. v, h and t use `(k+1)` because they're the prediction for the next step. Euler: use what's true now to predict what comes next
+- The height line uses the new velocity `v(k+1)` (semi-implicit Euler), which is a little more accurate than using the old one
+- `a` ends up with 1,725 values and `t` with 1,726, because the loop breaks right after making the last v, h and t, before it calculates a for that step
+- During the coast a = -9.81 m/s^2 every step (only gravity). Peak acceleration is about 155 m/s^2, roughly 16 g
+
+**Bug I hit:** after changing `a` to `a(k)`, I left plain `a` in two places (`a < 0` in the if, and `a*dt` in the velocity line). After the first step, `a` is a list, so `a < 0` gives a list of true/false values (&& needs exactly one), and `a*dt` is a list that can't fit into one slot of v. Fixed it by using `a(k)` everywhere.
+
+**What confused me:**
+- The `break` idea, and why the stop check needs the time part
+- Why T and a use (k) but v and h use (k+1)
+- Thought `a` had one fewer value because the 0 was repeated. It's actually because the loop stops before computing the last a
