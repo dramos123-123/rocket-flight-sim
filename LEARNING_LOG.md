@@ -24,11 +24,25 @@ Notes on what I learned, what confused me, and how I fixed it while building thi
 - Settings like `dt` go at the top so I can change them in one place
 - A semicolon at the end of a line stores the value without printing it. Leaving it off prints the value, which is handy for debugging
 
+**Chunk 1 details (from quizzing myself):**
+- g = 9.81 m/s^2 is standard gravity (9.80665 rounded). Units are m/s per second because acceleration is the derivative of velocity. At 1,364 m it's only about 0.04% weaker, so treating it as constant is fine
+- `m` = 1.496 kg includes the motor and its propellant. The propellant is 0.1147 kg, so the rocket really ends up about 7.7% lighter at burnout (1.381 kg). I'm ignoring that until Week 3
+- The thrust file points are about 0.05 s apart, 5 times bigger than dt = 0.01 s. `interp1` fills in the steps between them
+- With dt = 0.1 s the loop would only check the thrust 13 times during the 1.34 s burn, and apogee comes out about 80 m too low
+- In `rocketParams.m`: mLiftoff, d, Cd and the `or...` results come from OpenRocket, mProp comes from the .eng header, and A = pi*(d/2)^2 is calculated by MATLAB
+- `rocket` is a struct (a variable with named fields), and the dot gets one field out, like `rocket.mLiftoff`
+- After chunk 1 the Workspace has 10 variables: rocket, orApogee, orMaxV, orTApo, orBurnout, tc, Fc, g, m, dt
+- `'data/AeroTech_H242T.eng'` is a relative path: MATLAB looks for it starting from the Current Folder. Run the script from a different folder and it can't find the file (or rocketParams and readEng) and errors out
+- The thrust file has 9.2% more impulse than the certified motor, so it will make my apogee too high
+
 **What confused me / what I got wrong:**
 - Thought k was the same as dt. k is a step counter, dt is a time
 - Didn't know why the thrust variables had a "c" after them
 - Wasn't sure where the Σ goes. Each single step has no sum, the sum only appears when you add up every step
 - Didn't know what the semicolon warning in the editor meant
+- Guessed the rocket gets 80% lighter, but it's only about 7.7% (0.1147 kg of propellant out of 1.496 kg)
+- Mixed up the effect of the extra impulse with drag. They're separate: more impulse means a higher apogee
+- Thought a relative path decided where things get saved. It actually decides where MATLAB looks for files
 
 **Questions for next time:**
 - How does `ode45` take a function as an input?

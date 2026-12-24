@@ -6,4 +6,9 @@ rocketParams                                        % rocket mass, diameter, Ope
 
 g = 9.81;                      % gravity, m/s^2
 m = rocket.mLiftoff;           % mass, kg (constant for now, will add dynamic mass later)
-dt = 0.01;                     % time step, sw
+dt = 0.01;                     % time step, s
+
+
+
+t = 0;   h = 0;   v = 0;   % time (s), altitude (m), velocity (m/s)
+k = 1;                     % k counts which step we are on
