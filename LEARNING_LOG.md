@@ -72,3 +72,33 @@ Notes on what I learned, what confused me, and how I fixed it while building thi
 - The `break` idea, and why the stop check needs the time part
 - Why T and a use (k) but v and h use (k+1)
 - Thought `a` had one fewer value because the 0 was repeated. It's actually because the loop stops before computing the last a
+
+
+## Dec 25, 2026: Week 2, chunk 4 (printing the results)
+
+**What I built:** the last part of `sim_v1.m`. It finds apogee, max velocity and time to apogee, then prints them next to OpenRocket's values.
+
+**Results (thrust + gravity only, no drag):**
+
+| | My sim | OpenRocket | Error |
+|---|---|---|---|
+| Apogee | 1364 m | 610 m | +124% |
+| Max velocity | 156 m/s | 140 m/s | +12% |
+| Time to apogee | 17.24 s | 10.49 s | +64% |
+
+**What I learned:**
+- `[apogee, iApo] = max(h)` gives two things: the biggest height, and which slot in the list it's in
+- `t(iApo)` is the time at apogee, because the same slot in t, h and v describes the same moment
+- `fprintf` prints text with blanks in it. The values after the comma fill the blanks in order
+- `%.0f` means 0 decimals, `%.2f` means 2 decimals, and `\n` starts a new line
+- The Workspace only shows values I name with `=`. That's why I added `vMax` and `tApo`
+- `1.3641e+03` is the same number as 1364.1. `format shortG` changes how it's shown, not what's saved
+- My apogee is more than double OpenRocket's because there's no drag yet. Max velocity is closer because it happens about 1.3 s in, before drag has had much time to act. Then the rocket coasts for many seconds with no air to slow it down
+
+**What confused me / what I got wrong:**
+- My first `fprintf` lines never closed the quote or the parentheses, so MATLAB couldn't tell where the text ended
+- Didn't know what the codes inside the purple text did
+- Expected max velocity and time to apogee to show up in the Workspace on their own
+- Thought my numbers were only slightly off from OpenRocket
+
+**Next:** plot height and velocity, do the hand check and dt test, then add drag.

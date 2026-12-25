@@ -14,6 +14,7 @@ t = 0;   h = 0;   v = 0;   % time (s), altitude (m), velocity (m/s)
 k = 1;                     % k counts which step we are on
 
 
+
 while true
     T(k) = interp1(tc, Fc, t(k), 'linear', 0);   % thrust right now (0 after burnout)
     a(k) = (T(k) - m*g) / m;                         % Newton's 2nd law: a = F_net / m
@@ -22,14 +23,22 @@ while true
         a(k) = 0;                                 % so the pad holds it up
     end
 
-    v(k+1) = v(k) + a(k)*dt;        % new velocity
-    h(k+1) = h(k) + v(k+1)*dt;   % new altitude
-    t(k+1) = t(k) + dt;          % new time
+    v(k+1) = v(k) + a(k)*dt;         % new velocity
+    h(k+1) = h(k) + v(k+1)*dt;       % new altitude
+    t(k+1) = t(k) + dt;              % new time
     k = k + 1;
 
-    if t(k) > tc(end) && v(k) < 0   % motor is done and rocket started falling
+    if t(k) > tc(end) && v(k) < 0    % motor is done and rocket started falling
         break                        % that means we just passed apogee
     end
 end
 
 
+
+[apogee, iApo] = max(h);
+vMax = max(v);          % top speed, m/s
+tApo = t(iApo);         % time at apogee, s
+
+fprintf('Apogee:         %.0f m  (OpenRocket: %.0f m)\n', apogee, orApogee)
+fprintf('Max velocity:   %.0f m/s (OpenRocket: %.0f m/s)\n', max(v), orMaxV)
+fprintf('Time to apogee: %.2f s  (OpenRocket: %.2f s)\n', t(iApo), orTApo)
