@@ -24,6 +24,10 @@ My calculated total impulse (253.0 N·s) matches ThrustCurve.org's value for thi
 | Apogee | 1,364 m | 610 m | +124% |
 | Max velocity | 156 m/s | 140 m/s | +12% |
 | Time to apogee | 17.24 s | 10.49 s | +64% |
+My apogee is more than double OpenRocket's because this version has no drag. After burnout, gravity is the only force acting on my rocket, while OpenRocket also includes air resistance.
 
-The reason why apogee increased by 80m from dt=0.1 to dt=0.01 was becasue the steps got smaller. Since burnout is 1.34 seconds, hainv dt equal 0.1 only gives few chances to get styeps (14 steps) versus the 0.01 dt which gives us 1.34. This gives a more accurate area overakll hieght, which affects velocity. 
+Max velocity is only 12% off because it happens about 1.2 s into the flight, before drag has had much time to act. Most of drag's effect comes during the long coast to apogee.
 
+**Checks**
+- **Hand calculation:** using impulse and energy on paper, I got an apogee of 1,344 m. The sim gave 1,364 m, a difference of about 1.5%.
+- **Time step:** going from dt = 0.1 s to 0.01 s raised apogee by 80 m, because the motor only burns for 1.34 s and a 0.1 s step gives just 14 looks at the thrust curve, compared to about 134 with 0.01 s. Going down to 0.001 s changed apogee by only about 1 m, so 0.01 s is enough.
