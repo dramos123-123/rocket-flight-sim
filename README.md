@@ -24,6 +24,7 @@ My calculated total impulse (253.0 N·s) matches ThrustCurve.org's value for thi
 | Apogee | 1,364 m | 610 m | +124% |
 | Max velocity | 156 m/s | 140 m/s | +12% |
 | Time to apogee | 17.24 s | 10.49 s | +64% |
+
 My apogee is more than double OpenRocket's because this version has no drag. After burnout, gravity is the only force acting on my rocket, while OpenRocket also includes air resistance.
 
 Max velocity is only 12% off because it happens about 1.2 s into the flight, before drag has had much time to act. Most of drag's effect comes during the long coast to apogee.
