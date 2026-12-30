@@ -42,3 +42,23 @@ tApo = t(iApo);         % time at apogee, s
 fprintf('Apogee:         %.0f m  (OpenRocket: %.0f m)\n', apogee, orApogee)
 fprintf('Max velocity:   %.0f m/s (OpenRocket: %.0f m/s)\n', max(v), orMaxV)
 fprintf('Time to apogee: %.2f s  (OpenRocket: %.2f s)\n', t(iApo), orTApo)
+
+
+
+figure
+tiledlayout(2,1)                 % 2 rows, 1 column of plots
+
+nexttile                         % top plot
+plot(t, h, 'LineWidth', 2); grid on
+hold on
+plot(t(iApo), apogee, 'ro', 'MarkerFaceColor', 'r')   % mark apogee
+xline(tc(end), '--', 'Burnout')                       % dashed line at burnout
+ylabel('Altitude (m)')
+title('Flight model v1: thrust + gravity, no drag')
+
+nexttile                         % bottom plot
+plot(t, v, 'LineWidth', 2); grid on
+xline(tc(end), '--', 'Burnout')
+xlabel('Time (s)'); ylabel('Velocity (m/s)')
+
+exportgraphics(gcf, 'plots/sim_v1.png', 'Resolution', 200)
