@@ -102,3 +102,14 @@ Notes on what I learned, what confused me, and how I fixed it while building thi
 - Thought my numbers were only slightly off from OpenRocket
 
 **Next:** plot height and velocity, do the hand check and dt test, then add drag.
+
+## Dec 29, 2026: Week 2, plot + checks (Days 3 and 4)
+
+**What I built:** altitude and velocity plots, plus two checks on my sim.
+
+**What I learned:**
+- plot(x, y) with two lists draws a curve, and with single numbers it draws one point
+- Hand check: 1,344 m on paper vs 1,364 m in the sim, within 1.5%
+- Convergence check: going from dt = 0.01 to 0.001 changes apogee by about 1 m, so 0.01 is small enough
+- A computer can't take dt to 0, so I shrink it until the answer stops changing
+- The big gap with OpenRocket is missing drag, not my step size
