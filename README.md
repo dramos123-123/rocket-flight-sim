@@ -32,3 +32,15 @@ Max velocity is only 12% off because it happens about 1.2 s into the flight, bef
 **Checks**
 - **Hand calculation:** using impulse and energy on paper, I got an apogee of 1,344 m. The sim gave 1,364 m, a difference of about 1.5%.
 - **Time step:** going from dt = 0.1 s to 0.01 s raised apogee by 80 m, because the motor only burns for 1.34 s and a 0.1 s step gives just 14 looks at the thrust curve, compared to about 134 with 0.01 s. Going down to 0.001 s changed apogee by only about 1 m, so 0.01 s is enough.
+
+## Flight model v2: adding drag
+
+![Altitude and velocity](plots/sim_v2.png)
+
+| Result | My sim (with drag) | OpenRocket | Error |
+|---|---|---|---|
+| Apogee | 616 m | 610 m | + 0.98 % |
+| Max velocity | 144 m/s | 140 m/s | + 2.86 % |
+| Time to apogee | 10.40 s | 10.49 s | - 0.86 % |
+
+The first version of the plot had no drag, but the second iteration added drag (a negative force), which decreases height gained. Most of the height is lost during the coast because, after burnout, there is only drag and gravity (negative forces) acting on the rocket. 

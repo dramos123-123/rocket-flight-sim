@@ -113,3 +113,22 @@ Notes on what I learned, what confused me, and how I fixed it while building thi
 - Convergence check: going from dt = 0.01 to 0.001 changes apogee by about 1 m, so 0.01 is small enough
 - A computer can't take dt to 0, so I shrink it until the answer stops changing
 - The big gap with OpenRocket is missing drag, not my step size
+
+## Dec 30, 2026: Week 3, adding drag (sim_v2)
+
+**What I built:** `sim_v2.m`, which adds drag to the flight model. Apogee dropped from 1,364 m to 616 m. OpenRocket says 610 m.
+
+**What I learned:**
+- Drag = 0.5 * rho * Cd * A * v^2, and it points against the motion, so it gets subtracted in `a(k)`
+- `D(k)` has to be inside the loop, because the speed changes every step
+- Drag uses v squared, so half the speed means a quarter of the drag (9 N at 70 m/s, about 2.25 N at 35 m/s)
+- The drag force is biggest at max velocity, but almost all of the height is lost during the coast (about 741 m, compared to about 7 m while the motor burns)
+- The v2 velocity line is steep right after burnout because drag and gravity both slow the rocket. It flattens later because drag fades and only gravity is left
+- `.asv` files are MATLAB's autosave copies. The `.m` file is the real one
+
+**What confused me / what I got wrong:**
+- Put `D(k)` above the loop and used `v(k+1)` at first
+- Left the v1 file name in the save line, so v2 saved over my v1 plot
+- Thought most of the height was lost at max velocity
+
+**Next:** add v2 to the README, then mass loss.
