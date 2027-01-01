@@ -171,3 +171,30 @@ Notes on what I learned, what confused me, and how I fixed it while building thi
 - Thought acceleration was squared in the drag equation. It's velocity that's squared
 
 **Next:** final comparison table and resume bullet.
+
+
+## Jan 1, 2027: Testing the motor file (motor_test)
+
+**What I built:** `motor_test.m`, a copy of `sim_v4.m` that I used to check if my motor file is why v4 was 2.3% too high.
+
+**Results:**
+
+| Motor | Apogee | Max velocity | Time to apogee |
+|---|---|---|---|
+| My file, 253.0 N s (v4) | 624 m | 148 m/s | 10.41 s |
+| My file shrunk to the certified 231.7 N s | 567 m | 136 m/s | 10.06 s |
+| Second H242T file, 243.9 N s (`AeroTech_H242T_long_burn.eng`) | 600 m | 139 m/s | 10.37 s |
+| OpenRocket | 610 m | 140 m/s | 10.49 s |
+
+**What I learned:**
+- Shrinking the thrust to the certified value made the sim 7% too low, so that wasn't the right comparison
+- There are two published thrust curves for the H242T. The second one burns for 1.60 s, the same as OpenRocket, so OpenRocket probably uses it
+- With the second file, max velocity is within 1% and apogee is 1.6% low
+- `Fc` is the whole thrust list, so `Fc = Fc * (231.7/253.0)` shrinks every value at once, with no loop and no `(k)`
+
+**What confused me / what I got wrong:**
+- Wanted to scale `Fc` inside the loop, which would shrink it again on every step
+- Wrote `Fc(k)` before `k` existed
+- Ran the script from the `data` folder, so MATLAB couldn't find `plots`
+
+**Next:** finish the quiz on the pad check, `break` and `k` vs `k+1`, then the 3D flight animation.
