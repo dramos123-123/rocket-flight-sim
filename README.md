@@ -44,3 +44,15 @@ Max velocity is only 12% off because it happens about 1.2 s into the flight, bef
 | Time to apogee | 10.40 s | 10.49 s | - 0.86 % |
 
 The first version of the plot had no drag, but the second iteration added drag (a negative force), which decreases height gained. Most of the height is lost during the coast because, after burnout, there is only drag and gravity (negative forces) acting on the rocket. 
+
+## Flight model v3: adding mass loss
+
+![Altitude and velocity](plots/sim_v3.png)
+
+| Result | v2 | v3 | OpenRocket | v3 error | 
+|--------|----|----|------------|----------| 
+| Apogee | 616 m | 616 m | 610 m | + 0.98 % | 
+| Max velocity | 144 m/s | 148 m/s | 140 m/s | + 5.71 % | 
+| Time to apogee | 10.40 s | 10.30 s | 10.49 s | - 1.81 % |
+
+This time around, apogee stayed the same, while max velocity increased and time to apogee decreased. Apogee stayed the same because the lighter rocket gained more velocity during the burn, but that canceled out during the coast, when drag slowed the lighter rocket down faster.

@@ -132,3 +132,24 @@ Notes on what I learned, what confused me, and how I fixed it while building thi
 - Thought most of the height was lost at max velocity
 
 **Next:** add v2 to the README, then mass loss.
+
+
+## Dec 31, 2026: Week 3, adding mass loss (sim_v3)
+
+**What I built:** `sim_v3.m`, where the rocket gets lighter as the motor burns its propellant.
+
+**Results:** apogee 616 m, max velocity 148 m/s, time to apogee 10.30 s.
+
+**What I learned:**
+- `t(k)/tc(end)` is how much of the burn is done, as a fraction. Multiply it by the propellant mass to get how much is gone
+- `min(a, b)` keeps the smaller number. I used it to stop the fraction at 1 (100%), so the rocket doesn't keep losing mass after burnout
+- I checked the mass by hand first: 1.496 kg at 0 s, 1.43865 kg at 0.67 s, 1.3813 kg at 5 s
+- Same thrust with less mass means more acceleration, so max velocity went up from 144 to 148 m/s
+- Apogee stayed the same because being lighter adds about 18 m during the burn, but takes away about 17 m in the coast, when drag slows a lighter rocket faster
+
+**What confused me / what I got wrong:**
+- Used `T(k)` (thrust) where I needed `t(k)` (time). MATLAB treats them as different variables
+- Didn't know how to write the cap, then typed two commas inside `min`
+- Thought a lighter rocket would be slowed less by drag. The drag force is the same at the same speed, but dividing by less mass slows it more
+
+**Next:** air density that changes with height.
