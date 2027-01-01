@@ -153,3 +153,21 @@ Notes on what I learned, what confused me, and how I fixed it while building thi
 - Thought a lighter rocket would be slowed less by drag. The drag force is the same at the same speed, but dividing by less mass slows it more
 
 **Next:** air density that changes with height.
+
+
+## Dec 31, 2026: Week 3, adding air density (sim_v4)
+
+**What I built:** `sim_v4.m`, where the air gets thinner as the rocket climbs: `rho(k) = 1.225 * exp(-h(k)/8500)`.
+
+**Results:** apogee 624 m, max velocity 148 m/s, time to apogee 10.41 s.
+
+**What I learned:**
+- Thinner air means less drag, so apogee went up 8 m and the rocket coasted a little longer
+- Max velocity stayed at 148 m/s because it happens at about 96 m, where the air is only about 1% thinner. At apogee it's about 7% thinner
+- `rho(k)` has to be used in `D(k)` too, so each step uses the density at that height
+- A more realistic model can still land further from OpenRocket. My motor file has 9.2% more impulse than the certified value, which probably pushes the rocket too high
+
+**What confused me / what I got wrong:**
+- Thought acceleration was squared in the drag equation. It's velocity that's squared
+
+**Next:** final comparison table and resume bullet.

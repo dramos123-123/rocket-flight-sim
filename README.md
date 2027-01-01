@@ -56,3 +56,15 @@ The first version of the plot had no drag, but the second iteration added drag (
 | Time to apogee | 10.40 s | 10.30 s | 10.49 s | - 1.81 % |
 
 This time around, apogee stayed the same, while max velocity increased and time to apogee decreased. Apogee stayed the same because the lighter rocket gained more velocity during the burn, but that canceled out during the coast, when drag slowed the lighter rocket down faster.
+
+## Flight model v4: adding air density
+
+![Altitude and velocity](plots/sim_v4.png)
+
+| Result | v3 | v4 | OpenRocket | v4 error | 
+|--------|----|----|------------|----------| 
+| Apogee | 616 m | 624 m | 610 m | + 2.30 % | 
+| Max velocity | 148 m/s | 148 m/s | 140 m/s | + 5.71 % | 
+| Time to apogee | 10.30 s | 10.41 s | 10.49 s | - 0.76 % |
+
+Adding air density raised apogee by 8 m and time to apogee by 0.11 s, because thinner air means less drag and a longer coast. Max velocity didn't change because it happens at only about 96 m, where the air is about 1% thinner than on the ground.
