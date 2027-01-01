@@ -1,6 +1,18 @@
 # rocket-flight-sim
 MATLAB flight simulation of an L1 high power rocket, checked against OpenRocket.
 
+## Results
+
+| Version | What I added | Apogee | Error | Max velocity | Error | Time to apogee | Error |
+|---|---|---|---|---|---|---|---|
+| v1 | Thrust and gravity | 1,364 m | + 124 % | 156 m/s | + 12 % | 17.24 s | + 64 % |
+| v2 | Drag | 616 m | + 0.98 % | 144 m/s | + 2.86 % | 10.40 s | - 0.86 % |
+| v3 | Mass loss | 616 m | + 0.98 % | 148 m/s | + 5.71 % | 10.30 s | - 1.81 % |
+| v4 | Air density | 624 m | + 2.30 % | 148 m/s | + 5.71 % | 10.41 s | - 0.76 % |
+| OpenRocket | | 610 m | | 140 m/s | | 10.49 s | |
+
+Adding drag in v2 made the biggest difference. It cut the apogee error from 124% to about 1% and brought every error under 3%, because drag slows the rocket during the whole coast and v1 ignored it. v3 and v4 are more realistic, but their max velocity error is larger. The motor file has 9.2% more impulse than the certified value, which likely makes the rocket too fast.
+
 ## Motor: AeroTech H242T
 
 ![Thrust curve](plots/thrust_curve.png)
@@ -21,9 +33,9 @@ My calculated total impulse (253.0 N·s) matches ThrustCurve.org's value for thi
 
 | Result | My sim (no drag) | OpenRocket | Error |
 |---|---|---|---|
-| Apogee | 1,364 m | 610 m | +124% |
-| Max velocity | 156 m/s | 140 m/s | +12% |
-| Time to apogee | 17.24 s | 10.49 s | +64% |
+| Apogee | 1,364 m | 610 m | + 124 % |
+| Max velocity | 156 m/s | 140 m/s | + 12 % |
+| Time to apogee | 17.24 s | 10.49 s | + 64 % |
 
 My apogee is more than double OpenRocket's because this version has no drag. After burnout, gravity is the only force acting on my rocket, while OpenRocket also includes air resistance.
 
