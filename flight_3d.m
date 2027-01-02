@@ -12,7 +12,9 @@ chuteA = pi*(chuteD/2)^2;      % parachute's area, m^2
 
 
 
+
 t = 0;   h = 0;   v = 0;       % time (s), altitude (m), velocity (m/s)
+wind = 2; x = 0;               % wind speed (m/s), sideways distance from the pad (m)
 k = 1;                         % k counts which step we are on
 
 
@@ -34,6 +36,11 @@ while true
 
     v(k+1) = v(k) + a(k)*dt;                      % new velocity
     h(k+1) = h(k) + v(k+1)*dt;                    % new altitude
+      if t(k) > tc(end) && v(k) < 0               % under the parachute
+        x(k+1) = x(k) + wind * dt;                % drifts with the wind
+      else
+        x(k+1) = x(k);                            % no drift on the way up
+      end    
     t(k+1) = t(k) + dt;                           % new time
     k = k + 1;
 
