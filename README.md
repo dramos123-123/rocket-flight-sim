@@ -80,3 +80,18 @@ This time around, apogee stayed the same, while max velocity increased and time 
 | Time to apogee | 10.30 s | 10.41 s | 10.49 s | - 0.76 % |
 
 Adding air density raised apogee by 8 m and time to apogee by 0.11 s, because thinner air means less drag and a longer coast. Max velocity didn't change because it happens at only about 96 m, where the air is about 1% thinner than on the ground.
+
+## 3D flight: parachute, wind and animation
+
+[Watch the animation](plots/flight_3d.mp4)
+
+| Result | My sim | OpenRocket |
+|---|---|---|
+| Landing speed | 6.7 m/s | about 7.0 m/s |
+| Total flight time | 98.8 s | about 100.8 s |
+
+The rocket goes straight up because the model has no sideways motion before apogee. Under the parachute, the 2 m/s wind pushes it sideways, and the slow descent gives it more time to drift (about 177 m).
+
+The way down is a straight slanted line because the fall speed and the wind speed are both almost constant.
+
+This model leaves out pitch, yaw, and roll, so the rocket can't tilt into the wind.
