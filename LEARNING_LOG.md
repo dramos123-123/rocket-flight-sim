@@ -198,3 +198,29 @@ Notes on what I learned, what confused me, and how I fixed it while building thi
 - Ran the script from the `data` folder, so MATLAB couldn't find `plots`
 
 **Next:** finish the quiz on the pad check, `break` and `k` vs `k+1`, then the 3D flight animation.
+
+## Jan 1, 2027: Parachute, wind and 3D animation (flight_3d)
+
+**What I built:** `flight_3d.m`, which flies the rocket from launch to landing with a parachute and wind, then animates it in 3D and saves a video (`plots/flight_3d.mp4`). It uses the second H242T file (243.9 N s).
+
+**Results:**
+
+| | My sim | OpenRocket |
+|---|---|---|
+| Landing speed | 6.7 m/s | about 7.0 m/s |
+| Total flight time | 98.8 s | about 100.8 s |
+| Drift in a 2 m/s wind | about 177 m | not compared |
+
+**What I learned:**
+- Under the parachute, drag grows until it equals the weight, then the speed stays the same (terminal velocity)
+- Drag has to be `v*abs(v)` so it points up when the rocket is falling
+- The way down is a straight line in 3D because the fall speed and the wind are both steady
+- Inside a loop, use `x(i)` for one moment. Outside a loop, use `x` for the whole list
+- v4 is further from OpenRocket than v3 even though its physics is more realistic. Thinner air raises apogee, and v3 was already too high because of the motor file
+
+**What confused me / what I got wrong:**
+- Used the rocket's diameter instead of the parachute's for the parachute area
+- Used `a(k) < 0` instead of `v(k) < 0` to check if the rocket is falling
+- Expected the 3D path to be a parabola
+
+**Limits:** the rocket goes straight up (no tilting into the wind), the parachute opens instantly at apogee, and the wind never changes.

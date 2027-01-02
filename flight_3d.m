@@ -79,3 +79,37 @@ xlabel('Time (s)'); ylabel('Velocity (m/s)')
 
 exportgraphics(gcf, 'plots/flight_3d.png', 'Resolution', 200)
 
+
+
+y = zeros(size(x));                       % no drift in this direction, m
+
+figure
+plot3(x, y, h, 'LineWidth', 2); grid on
+hold on
+plot3(x(iApo), y(iApo), h(iApo), 'ro', 'MarkerFaceColor', 'r')    % apogee
+plot3(x(end), y(end), h(end), 'gs', 'MarkerFaceColor', 'g')       % landing spot
+xlabel('Drift (m)'); ylabel('y (m)'); zlabel('Altitude (m)')
+title('3D flight path with parachute and wind')
+
+
+
+figure
+view(3); grid on; hold on
+xlim([0 200]); ylim([-100 100]); zlim([0 700])
+xlabel('Drift (m)'); ylabel('y (m)'); zlabel('Altitude (m)')
+title('L1 flight: launch to landing')
+
+trail = animatedline('LineWidth', 2);                           % line that grows
+dot   = plot3(x(1), y(1), h(1), 'ro', 'MarkerFaceColor', 'r');  % the rocket
+
+vid = VideoWriter('plots/flight_3d.mp4', 'MPEG-4');
+vid.FrameRate = 30;            % pictures per second
+open(vid)
+
+for i = 1:20:length(t)                       % every 20th step
+    addpoints(trail, x(i), y(i), h(i))       % add this moment to the trail
+    set(dot, 'XData', x(i), 'YData', y(i), 'ZData', h(i))   % move the dot
+    drawnow                                  % update the picture
+    writeVideo(vid, getframe(gcf))
+end
+close(vid)
